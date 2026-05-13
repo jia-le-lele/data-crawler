@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataCrawler - 公开数据采集工具</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">DataCrawler</div>
+        <div class="subtitle">公开数据采集工具</div>
+    </header>
+
+    <main>
+        <!-- 左侧：插件列表 -->
+        <aside id="plugin-list">
+            <h2>数据源</h2>
+            <div id="plugins-container"></div>
+        </aside>
+
+        <!-- 右侧：主工作区 -->
+        <section id="workspace">
+            <div id="welcome" class="workspace-content">
+                <div class="empty-state">
+                    <div class="empty-icon">&#9881;</div>
+                    <h3>选择一个数据源开始采集</h3>
+                    <p>从左侧选择插件，配置参数后点击开始采集</p>
+                </div>
+            </div>
+
+            <!-- 参数配置 -->
+            <div id="config-panel" class="workspace-content hidden">
+                <div class="panel-header">
+                    <h2 id="plugin-title"></h2>
+                    <p id="plugin-desc" class="desc"></p>
+                </div>
+                <form id="param-form">
+                    <div id="params-container"></div>
+                    <button type="submit" id="start-btn" class="btn primary">开始采集</button>
+                </form>
+            </div>
+
+            <!-- 采集进度 -->
+            <div id="progress-panel" class="workspace-content hidden">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text">采集中...</p>
+            </div>
+
+            <!-- 结果展示 -->
+            <div id="result-panel" class="workspace-content hidden">
+                <div class="result-header">
+                    <h3>采集结果 <span id="result-count"></span></h3>
+                    <div class="export-btns">
+                        <button class="btn small" onclick="exportData('csv')">导出 CSV</button>
+                        <button class="btn small" onclick="exportData('json')">导出 JSON</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="result-table">
+                        <thead id="result-thead"></thead>
+                        <tbody id="result-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 任务历史 -->
+            <div id="history-panel" class="workspace-content">
+                <div class="history-header">
+                    <h3>采集记录</h3>
+                    <button class="btn small" onclick="loadTasks()">刷新</button>
+                </div>
+                <div id="task-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
